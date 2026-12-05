@@ -1,0 +1,20 @@
+# Reference versions from the source install.sh and trainer implementation.
+# Not a tested environment lock; see README.md before installing.
+# Python 3.11; CUDA 12.8; system FFmpeg; CUDA-enabled PyTorch wheels.
+torch==2.8.0
+torchvision==0.23.0
+torchaudio==2.8.0
+torchcodec==0.7
+vllm==0.11.0
+transformers==4.57.0
+trl==0.23.0
+# Source trainer methods identify ms-swift 3.10.0 as their API reference.
+ms-swift==3.10.0
+qwen-vl-utils>=0.0.14
+decord==0.6.0
+numpy
+packaging
+datasets
+accelerate
+# DeepSpeed 0.15.4 in the original environment required a source patch.
+# Configure DeepSpeed / FlashAttention separately for the target CUDA environment.

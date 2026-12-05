@@ -1,0 +1,15 @@
+__pycache__/
+*.py[cod]
+.venv/
+.env
+*.local.env
+result/
+checkpoints/
+cache/
+*.safetensors
+*.pt
+*.pth
+*.mp4
+*.mkv
+*.webm
+*.avi
