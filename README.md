@@ -1,6 +1,6 @@
 # EpiSelect: Episodic Memory-Based Selection for Long Video Moment Localization
 
-> EpiSelect locates a moment in a long video by building a memory of each candidate segment, then comparing the candidates and their memories against a natural-language query.
+> MLLM-based video localizers often miss subtle visual cues in long videos due to sparse sampling under context limits. **EpiSelect** bridges this gap by combining compact temporal proposals with progressive episodic memory construction and step-wise policy optimization—enabling fine-grained cross-candidate reasoning without densely encoding the entire video.
 
 ## Authors
 
@@ -17,14 +17,14 @@ Yisen Feng<sup>1</sup>, Haoyu Zhang<sup>1,2</sup>, Meng Liu<sup>3,&#42;</sup>, Q
 
 | Resource | Location |
 | --- | --- |
-| Paper | Public link pending |
+| Paper | [arXiv:2612.07317](https://arxiv.org/abs/2612.07317) |
 | Trained checkpoints | [iLearn-Lab/EpiSelect](https://huggingface.co/iLearn-Lab/EpiSelect) |
 | Dataset videos | [TACoS (video ZIP)](https://datasets.d2.mpi-inf.mpg.de/tacos/videos.zip) and [Ego4D (official download guide)](https://ego4d-data.org/docs/start-here/) |
 
 ## Contents
 
 - [Method](#method), [main results](#main-results) and [qualitative example](#qualitative-example)
-- [Project structure](#project-structure), [installation](#installation) and [datasets](#datasets)
+- [Project structure](#project-structure) and [installation](#installation)
 - [Training](#training), [inference](#inference) and [evaluation](#evaluation)
 - [Citation](#citation), [acknowledgements](#acknowledgements) and [license](#license)
 
@@ -75,23 +75,17 @@ python -m pip install -r requirements-reference.txt
 
 The [reference dependency list](requirements-reference.txt) targets PyTorch 2.8.0, vLLM 0.11.0 and the Swift 3.x APIs used by the template and trainer. Install CUDA-compatible builds of PyTorch and FlashAttention for your system. Training also requires DeepSpeed. The training environment used ms-swift 3.10.0.dev0, FlashAttention 2.8.3 and a [patched](https://github.com/deepspeedai/DeepSpeed/commit/ee492c30a716474578d6d42115f2698ab131ab79) DeepSpeed 0.15.4 build. [Swift source revision](https://github.com/modelscope/ms-swift/tree/0ab69b75d8a95289721fa6b65148232069dce570)
 
-## Datasets
-
-Each JSONL row contains `query_id`, `video_id`, `query`, `duration`, `timestamps` and `options`. The training splits are already filtered. Candidate order matters because evaluation uses `options[0]` as the original top-ranked proposal.
-
-Obtain the videos from the [TACoS video archive](https://datasets.d2.mpi-inf.mpg.de/tacos/videos.zip) or the [Ego4D download guide](https://ego4d-data.org/docs/start-here/). For NLQ, use the video clips named by the supplied annotations. Point the loader to files named `<video_id>.<extension>`. It supports MP4, MKV, WebM and AVI.
-
-```bash
-export TACoS_VIDEO_DIR=/path/to/tacos/videos
-export NLQ_VIDEO_DIR=/path/to/ego4d/nlq/clips
-```
-
 ## Usage
 
-From the repository root, set the benchmark and its video directory (see [Datasets](#datasets)) in each terminal.
+In each terminal, set the benchmark and the directory containing its videos. For Ego4D-NLQ, use the clips named by the annotations.
 
 ```bash
-export BENCHMARK=tacos  # tacos (default), nlq-v1, or nlq-v2
+export BENCHMARK=tacos
+export TACoS_VIDEO_DIR=/path/to/tacos/videos
+
+# For Ego4D-NLQ, use these two lines instead:
+# export BENCHMARK=nlq-v1  # or nlq-v2
+# export NLQ_VIDEO_DIR=/path/to/ego4d/nlq/clips
 ```
 
 ### Training
@@ -131,7 +125,17 @@ To evaluate your own checkpoint, set `MODEL_PATH` to its directory in the servin
 
 ## Citation
 
-
+```bibtex
+@misc{feng2026episelectepisodicmemorybasedselection,
+  title={EpiSelect: Episodic Memory-Based Selection for Long Video Moment Localization},
+  author={Yisen Feng and Haoyu Zhang and Meng Liu and Qiaohui Chu and Weili Guan and Liqiang Nie},
+  year={2026},
+  eprint={2612.07317},
+  archivePrefix={arXiv},
+  primaryClass={cs.CV},
+  url={https://arxiv.org/abs/2612.07317},
+}
+```
 
 ## Acknowledgements
 
